@@ -1,0 +1,82 @@
+from fastapi import FastAPI, Request
+
+# Create the FastAPI app
+app = FastAPI(
+    title="QuoteHub Mock AI Service",
+    description="Mock AI service returning structured intents and sample form schemas.",
+    version="1.0"
+)
+
+# ------------------------------
+# Endpoint 1: /ai/parse
+# ------------------------------
+@app.post("/ai/parse")
+async def parse_text(req: Request):
+    data = await req.json()
+    user_text = data.get("text", "").lower()
+
+    # Simple keyword detection (mock "AI")
+    if "light" in user_text:
+        work_type = "lighting"
+    elif "solar" in user_text:
+        work_type = "solar installation"
+    elif "cctv" in user_text:
+        work_type = "CCTV setup"
+    else:
+        work_type = "general project"
+
+    # Return structured intent and entities
+    return {
+        "intent": "create_project",
+        "entities": {
+            "area": "society parking" if "parking" in user_text else "unspecified",
+            "workType": work_type,
+            "budget": "low" if "economical" in user_text else "medium"
+        },
+        "confidence": 0.92
+    }
+
+
+# ------------------------------
+# Endpoint 2: /ai/form/enrich
+# ------------------------------
+@app.post("/ai/form/enrich")
+async def enrich_form(req: Request):
+    data = await req.json()
+    entities = data.get("entities", {})
+    work_type = entities.get("workType", "general")
+
+    # Mock form schema
+    if work_type == "lighting":
+        fields = [
+            {"name": "area", "label": "Project Area", "type": "text", "required": True},
+            {"name": "budgetRange", "label": "Budget Range", "type": "dropdown",
+             "options": ["<₹10k", "₹10k–₹50k", ">₹50k"]},
+            {"name": "timeline", "label": "Timeline (weeks)", "type": "number"}
+        ]
+    elif work_type == "CCTV setup":
+        fields = [
+            {"name": "cameraCount", "label": "Number of Cameras", "type": "number"},
+            {"name": "storageDays", "label": "Recording Storage (Days)", "type": "number"},
+            {"name": "budgetRange", "label": "Budget Range", "type": "dropdown",
+             "options": ["Low", "Medium", "High"]}
+        ]
+    else:
+        fields = [
+            {"name": "description", "label": "Project Description", "type": "textarea"},
+            {"name": "timeline", "label": "Timeline (weeks)", "type": "number"}
+        ]
+
+    return {
+        "formId": f"{work_type}_form_v1",
+        "fields": fields
+    }
+
+
+# ------------------------------
+# Root endpoint for testing
+# ------------------------------
+@app.get("/")
+def home():
+    return {"message": "Mock AI Service running successfully",
+            "endpoints": ["/ai/parse", "/ai/form/enrich"]}

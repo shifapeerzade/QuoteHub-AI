@@ -1,0 +1,18 @@
+{
+  "lighting_form_v1": {
+    "fields": [
+      {"name": "area", "label": "Project Area", "type": "text", "required": true},
+      {"name": "budgetRange", "label": "Budget Range", "type": "dropdown", "options": ["<₹10k", "₹10k–₹50k", ">₹50k"]},
+      {"name": "brandPreference", "label": "Preferred Brand", "type": "text"},
+      {"name": "timeline", "label": "Timeline (weeks)", "type": "number"}
+    ]
+  },
+  "cctv_form_v1": {
+    "fields": [
+      {"name": "area", "label": "Project Area", "type": "text", "required": true},
+      {"name": "cameraCount", "label": "Number of Cameras", "type": "number"},
+      {"name": "storageDays", "label": "Recording Storage (days)", "type": "number"},
+      {"name": "budgetRange", "label": "Budget Range", "type": "dropdown", "options": ["Low", "Medium", "High"]}
+    ]
+  }
+}
