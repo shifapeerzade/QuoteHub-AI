@@ -6,7 +6,7 @@
     },
     {
         "intent": "create_project",
-        "examples": ["Insatall CCTV in main gate"],
-        "entities": {"area": "main gate","workType":"CCTV setup","budget":"medium"}
+        "examples": ["Install CCTV in main gate"],
+        "entities": {"area":"main gate","workType":"CCTV setup","budget":"medium"}
     }
 ]

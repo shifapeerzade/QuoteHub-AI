@@ -35,6 +35,8 @@ def ai_parse(req: ParseRequest):
         entities["area"] = "parking"
     if "terrace" in text or "roof" in text:
         entities["area"] = "terrace"
+    if "gate" in text or "entrance" in text or "main gate" in text:
+        entities["area"] = "gate"
     if "light" in text or "lighting" in text or "bulb" in text:
         entities["workType"] = "lighting"
     if "cctv" in text or "camera" in text or "surveillance" in text:
